@@ -279,6 +279,15 @@ class ActionModule(ActionBase):
         :return: The results from the parser
         :rtype: dict
         """
+
+        # FIXME: Hack to remove invalid task args when object re-run using `until`
+        if self._task.args.get("command") and self._task.args.get("text"):
+            del self._task.args["text"]
+        if self._task.args.get("parser").get("command") and self._task.args.get("parser").get(
+            "template_path"
+        ):
+            del self._task.args["parser"]["template_path"]
+
         valid, argspec_result, updated_params = check_argspec(
             DOCUMENTATION,
             "cli_parse module",
